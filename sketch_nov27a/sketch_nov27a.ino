@@ -3,9 +3,9 @@
 #include <HTTPClient.h>
 #include <DHT.h>
 
-const char* ssid = "A_SUS_HIEU";       
-const char* password = "hieulahti007";
-const String serverUrl = "http://192.168.1.3:3636"; 
+const char* ssid = "..."; // Your Wifi Name
+const char* password = "..."; // Your Passwords Name
+const String serverUrl = "http://...:3636"; // Your Computer Ip
 
 const int PIN_SOIL = 26, PIN_TRAY = 27, PIN_DHT = 15;
 const int PIN_PUMP = 14, PIN_BUZZER = 13; 
