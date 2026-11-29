@@ -1,12 +1,12 @@
 # [Embedded Systems] – Projects
 
-## Smart Home Agriculture & Auto-Irrigation System (Raspberry Pi Pico W)
+## Smart Multi-Crop Grow Controller (Raspberry Pi Pico W)
 
 ---
 
 ## 1. Our Idea
 
-A **Smart Home Agriculture & Auto-Irrigation System** using **Raspberry Pi Pico W**.
+A **Smart Multi-Crop Grow Controller** using **Raspberry Pi Pico W**.
 
 The system monitors **soil moisture** and **ambient temperature/humidity** using sensors. If the soil is dry, it automatically triggers an **LED** (which can be replaced by a **water pump**). Real-time telemetry (moisture, temperature, pump status) is transmitted to a **mobile phone dashboard** over **Wi-Fi via MQTT**.
 
