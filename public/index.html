@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Garden Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; background: #eef2f5; padding: 20px; }
+        .container { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+        .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); width: 320px; }
+        select, button { padding: 8px 12px; margin: 5px; border-radius: 5px; border: 1px solid #ccc; }
+        button { background: #3498db; color: white; border: none; cursor: pointer; font-weight: bold; }
+        button:hover { background: #2980b9; }
+        .data-val { font-size: 20px; font-weight: bold; color: #2c3e50; margin: 10px 0; }
+        .alert-red { color: #e74c3c; font-weight: bold; animation: blink 1s infinite; }
+        .alert-green { color: #27ae60; font-weight: bold; }
+        @keyframes blink { 50% { opacity: 0; } }
+    </style>
+</head>
+<body>
+    <h1>Smart Garden IoT</h1>
+    
+    <div class="container">
+        <!-- CỘT ĐIỀU KHIỂN -->
+        <div class="card">
+            <h3>Control</h3>
+            <p>Select crop type:</p>
+            <select id="profileSelect">
+                <option value="1">Leafy Vegetables (LEAFY)</option>
+                <option value="2">Root Crops (ROOT)</option>
+                <option value="3">Mushrooms (MUSHROOM)</option>
+                <option value="4">Fruit Trees (FRUIT)</option>
+            </select>
+            <button onclick="applyProfile()">Apply</button>
+
+            <hr>
+            <p>Growing environment:</p>
+            <select id="modeSelect">
+                <option value="1">Indoor (Anti-flooding)</option>
+                <option value="2">Outdoor (Rain detection)</option>
+            </select>
+            <button onclick="applyMode()">Apply</button>
+        </div>
+
+        <!-- CỘT DỮ LIỆU -->
+        <div class="card">
+            <h3>Real Time Data</h3>
+            <div class="data-val">Temp: <span id="temp">--</span> °C</div>
+            <div class="data-val">Hum: <span id="hum">--</span> %</div>
+            
+            <!-- ĐÃ SỬA: Hiển thị cả số Raw và Khô / Ướt -->
+            <div class="data-val">Soil: <span id="soilValue">--</span> (<span id="soilStatus">--</span>)</div>
+            
+            <!-- Hiển thị Trạng thái Bơm -->
+            <div class="data-val">Pump: <span id="pumpStatus">--</span></div>
+
+            <!-- Cảnh báo mưa / úng -->
+            <div id="waterAlert" style="margin-top: 15px; font-weight: bold;">Waiting for data...</div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io(); 
+
+        socket.on('sensor_update', (payload) => {
+            const data = payload.data;
+            const mode = payload.config.mode;
+
+            // Cập nhật Nhiệt độ, Độ ẩm
+            document.getElementById('temp').innerText = data.temp;
+            document.getElementById('hum').innerText = data.hum;
+
+            // ĐÃ SỬA: Cập nhật con số Raw của Đất
+            document.getElementById('soilValue').innerText = data.soil;
+
+            // Logic hiển thị Đất (Trên 3000 là khô, dưới là ướt)
+            const soilBox = document.getElementById('soilStatus');
+            if (data.soil > 3000) {
+                soilBox.innerHTML = '<span class="alert-red">DRY</span>';
+            } else {
+                soilBox.innerHTML = '<span class="alert-green">WET</span>';
+            }
+
+            // Logic hiển thị Bơm (1 là đang bật, 0 là tắt)
+            const pumpBox = document.getElementById('pumpStatus');
+            if (data.pump == 1) {
+                pumpBox.innerHTML = '<span class="alert-red">ON (Watering)</span>';
+            } else {
+                pumpBox.innerHTML = '<span class="alert-green">OFF</span>';
+            }
+
+            // Cảnh báo nước
+            const waterBox = document.getElementById('waterAlert');
+            if (data.water > 1500) {
+                if (mode == 1) {
+                    waterBox.innerHTML = '<span class="alert-red">FLOODING DETECTED!</span>';
+                } else {
+                    waterBox.innerHTML = '<span class="alert-green">Raining - Paused watering</span>';
+                }
+            } else {
+                waterBox.innerHTML = '<span class="alert-green">No water detected</span>';
+            }
+        });
+
+        async function applyProfile() {
+            const val = document.getElementById('profileSelect').value;
+            await fetch('/api/profile', {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ profile: val })
+            });
+            alert("Sent crop change command to Pico W!");
+        }
+
+        async function applyMode() {
+            const val = document.getElementById('modeSelect').value;
+            await fetch('/api/mode', {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ mode: val })
+            });
+            alert("Changed environment mode!");
+        }
+    </script>
+</body>
+</html>
