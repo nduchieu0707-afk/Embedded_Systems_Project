@@ -4,6 +4,8 @@
 
 ---
 
+VIDEO LINKS TO FULL OPERATIONAL INGREDIENTS: https://www.youtube.com/watch?v=3HhMnnCQGWs
+
 ## 1. Our Idea
 
 A **Smart Multi-Crop Grow Controller** using **Raspberry Pi Pico W**.
@@ -164,3 +166,5 @@ The user interface is a dashboard on the phone, built in an MQTT app (**IoT MQTT
 - **Active buzzer** — báo động khi đất quá khô. Thường có sẵn ở lab trường, không cần link mua riêng.
 - **Breadboard + dây jumper** — Thường có sẵn ở lab trường.
 - **Cáp Micro-USB** — Thường có sẵn ở lab trường.
+
+VIDEO LINKS TO FULL OPERATIONAL INGREDIENTS: https://www.youtube.com/watch?v=3HhMnnCQGWs
