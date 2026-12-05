@@ -7,7 +7,7 @@
 
 |||
 
-VIDEO LINKS TO FULL OPERATIONAL DEMONSTRATION: https://www.youtube.com/watch?v=3HhMnnCQGWs
+**VIDEO LINKS TO FULL OPERATIONAL DEMONSTRATION**: https://www.youtube.com/watch?v=3HhMnnCQGWs
 
 ## 1. Our Idea
 
@@ -217,6 +217,8 @@ The user interface is a custom, responsive web application built with HTML/CSS/J
 - **Active buzzer** — Audio alert for flooding/dry conditions. Available in the lab.
 - **Breadboard + jumper wires** — Available in the lab.
 - **Micro-USB cable** — Available in the lab.
+
+**VIDEO LINKS TO FULL OPERATIONAL DEMONSTRATION**: https://www.youtube.com/watch?v=3HhMnnCQGWs
 
 ---
 *Developed by DUC HIEU NGUYEN & Pratibha.*
